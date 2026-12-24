@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>俺の仕事</title>
+<meta name="theme-color" content="#1f4e5f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="俺の仕事">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f4f6f7; --card:#fff; --text:#1d2528; --sub:#5f6b70; --line:#dde3e6;
+  --accent:#1f4e5f; --accent-text:#fff; --soft:#e8f0f3; --warn:#b3261e;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#111618; --card:#1a2124; --text:#e8eef0; --sub:#9babb1; --line:#2d373b;
+    --accent:#8fcbe0; --accent-text:#0c1c22; --soft:#223035; --warn:#f2867f; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Segoe UI",sans-serif;
+  font-size:16px;line-height:1.7;overflow-wrap:anywhere}
+button,input,textarea{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{max-width:640px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 12px calc(84px + env(safe-area-inset-bottom))}
+p{margin:4px 0}
+.head{position:relative;min-height:44px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.head h1{margin:0;font-size:20px}
+.back{position:absolute;left:0;min-height:44px;display:flex;align-items:center;padding-right:12px;text-decoration:none}
+.badge{text-align:center;font-size:13px;color:var(--sub);margin:-4px 0 10px}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px 16px;text-align:center;color:var(--sub)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.card h2{margin:0 0 10px;font-size:14px;color:var(--sub);font-weight:600}
+.sub{font-size:13px;color:var(--sub)}
+.warn{color:var(--warn)}
+.none{color:var(--sub)}
+.dq{font-size:19px;font-weight:700;line-height:1.5;margin:4px 0 8px}
+.da{font-size:17px;font-weight:600;color:var(--accent);margin:8px 0}
+.own{white-space:pre-wrap;background:var(--soft);border-radius:8px;padding:10px 12px}
+textarea,input[type=search],.form input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+textarea{min-height:76px;resize:vertical;margin:4px 0;field-sizing:content;max-height:50vh}
+input{min-height:44px}
+input[type=search]{margin:10px 0 4px}
+.form label{display:block;font-size:14px;color:var(--sub);margin:12px 0 4px}
+.btn,.btn2{min-height:44px;padding:8px 16px;border-radius:8px}
+.btn{border:0;background:var(--accent);color:var(--accent-text);font-weight:600}
+.btn:disabled{opacity:.4}
+.btn2{border:1px solid var(--line);background:var(--bg)}
+.wide{width:100%;margin-top:8px}
+.left{text-align:left}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.acts.end{justify-content:flex-end}
+.row{display:block;padding:10px 0;border-top:1px solid var(--line);color:var(--text);text-decoration:none}
+.row .sub{display:block}
+h2+.row,.item:first-of-type,div>.row:first-child{border-top:0}
+.item{padding:10px 0;border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:20px;background:var(--bg);font-size:15px}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--accent-text);border-color:var(--accent);font-weight:700}
+.prose h3{margin:20px 0 6px;font-size:15px;color:var(--accent)}
+.prose p{margin:6px 0}
+.prose ul,.prose ol{margin:6px 0;padding-left:1.4em}
+.prose li{margin:6px 0}
+.pre{white-space:pre-wrap;margin:0}
+.steps{margin:0;padding-left:1.4em}
+.steps li{margin:8px 0}
+details{border-top:1px solid var(--line)}
+summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.rank{display:grid;grid-template-columns:1.6em 1fr;gap:0 6px;padding:10px 0;border-top:1px solid var(--line);color:var(--text);text-decoration:none}
+.rank .num{font-weight:700;color:var(--accent)}
+.rank .meta{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13px;color:var(--sub);align-items:center}
+.tag{display:inline-block;padding:0 8px;border-radius:10px;font-size:12px;font-weight:700;background:var(--soft);color:var(--accent);line-height:20px}
+.tag.stop{background:none;border:1px solid var(--line);color:var(--sub)}
+.tag.ng{background:none;border:1px solid var(--warn);color:var(--warn)}
+.note{font-size:13px;color:var(--sub);margin:0 4px 12px}
+a.btn2{display:inline-flex;align-items:center;text-decoration:none;color:var(--text)}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.idea h3{margin:4px 0 8px;font-size:17px}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{flex:1 1 0;min-width:0;min-height:56px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--sub);text-decoration:none;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--accent);font-weight:700}
+</style>
+</head>
+<body>
+<main id="view"></main>
+<nav class="tabs" id="tabs" aria-label="ページ"></nav>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
