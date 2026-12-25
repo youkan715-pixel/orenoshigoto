@@ -40,7 +40,7 @@
   function md(ymd) { var x = ymd.split('-'); return Number(x[1]) + '/' + Number(x[2]); }
 
   function head(title, back) {
-    return el('div', {class: 'head'}, back ? el('a', {class: 'back', href: '#' + back, text: '‹ もどる'}) : null, el('h1', {text: title}));
+    return el('div', {class: 'head'}, back ? el('a', {class: 'back', href: '#' + back, text: '‹ もどる'}) : null, el('h1', {text: title}), window.themeButton ? themeButton('akari') : null);
   }
   function num(n) { return Number(n || 0).toLocaleString('ja-JP'); }
   function none(text) { return p('none', text); }
